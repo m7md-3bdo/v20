@@ -884,83 +884,67 @@ img {
   line-height: 1.8;
 }
 
-/* Message options */
-.opts {
-  display: grid;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.opt {
-  position: relative;
+/* WhatsApp button + divider */
+.wa-btn {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  gap: 12px;
   width: 100%;
-  padding: 16px;
-  text-align: right;
-  direction: rtl;
-  color: var(--ink);
+  min-height: 58px;
+  margin-top: 8px;
+  padding: 14px 20px;
+  font-family: "AR", "SG", sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: #04220f;
+  background: #25d366;
+  border: 1px solid #25d366;
   text-decoration: none;
-  font: inherit;
-  background: rgba(4, 10, 22, 0.6);
-  border: 1px solid var(--line);
-  cursor: pointer;
-  overflow: hidden;
-  transition: border-color 0.25s, transform 0.25s var(--ease);
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.25);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-.opt:hover,
-.opt[aria-expanded="true"] {
-  border-color: var(--cy);
+.wa-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(37, 211, 102, 0.35);
 }
 
-.opt:active {
+.wa-btn:active {
   transform: scale(0.98);
 }
 
-.opt__ic {
-  flex: 0 0 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  border: 1px solid var(--line);
-  background: rgba(111, 214, 255, 0.08);
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 4px;
+  font-family: "AR", sans-serif;
+  font-size: 14px;
+  color: var(--dim);
+  direction: rtl;
 }
 
-.opt__ic--wa {
-  color: #4ade80;
-  background: rgba(74, 222, 128, 0.1);
-  border-color: rgba(74, 222, 128, 0.35);
-}
-
-.opt__txt {
+.or::before,
+.or::after {
+  content: "";
   flex: 1;
-  display: grid;
-  gap: 2px;
+  height: 1px;
+  background: var(--line);
 }
 
-.opt__txt b {
-  font-family: "AR", "SG", sans-serif;
-  font-weight: 600;
+.or span {
+  flex: 0 1 auto;
+  text-align: center;
+}
+
+.form .btn {
+  width: 100%;
+  min-height: 52px;
+  justify-content: center;
+  font-family: "AR", "JB", sans-serif;
   font-size: 17px;
-}
-
-.opt__txt small {
-  font-size: 13px;
-  line-height: 1.6;
-  text-align: right;
-}
-
-.opt__go {
-  font-family: "JB", monospace;
-  color: var(--cy);
-  font-size: 18px;
-}
-
-.form-wrap {
-  animation: lbIn 0.4s var(--ease);
+  letter-spacing: 0;
 }
 
 /* Report */

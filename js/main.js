@@ -238,19 +238,6 @@ function setupForm() {
   const btn = $("#send");
   const hasForm = CONFIG.formId && CONFIG.nameEntry && CONFIG.messageEntry;
 
-  const wrap = $("#formWrap");
-  const toggle = $("#openForm");
-
-  toggle.addEventListener("click", () => {
-    const open = wrap.hidden;
-    wrap.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-    if (open) {
-      wrap.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      setTimeout(() => form.name.focus({ preventScroll: true }), 450);
-    }
-  });
-
   if (localStorage.getItem("v20-sent")) showDone(localStorage.getItem("v20-sent"));
 
   form.addEventListener("submit", async (e) => {
