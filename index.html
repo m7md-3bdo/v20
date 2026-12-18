@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mohamed v20.0 — Released</title>
+  <meta name="description" content="New update · 03.01.2027 — what's new in v20, and leave me a birthday message.">
+  <meta name="theme-color" content="#040a16">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Social link preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="m7md · v20">
+  <meta property="og:title" content="Mohamed v20.0 — Released">
+  <meta property="og:description" content="New update · 03.01.2027 — what's new in v20 + leave me a message 💙">
+  <meta property="og:url" content="https://m7md-3bdo.github.io/v20/">
+  <meta property="og:image" content="https://m7md-3bdo.github.io/v20/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Version 20.0 Released">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohamed v20.0 — Released">
+  <meta name="twitter:description" content="New update · 03.01.2027 — what's new in v20 + leave me a message 💙">
+  <meta name="twitter:image" content="https://m7md-3bdo.github.io/v20/og.jpg">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Performance -->
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="img/hero-960.webp" imagesrcset="img/hero-480.webp 480w, img/hero-960.webp 960w" imagesizes="100vw">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ===================== LOCKED (before release) ===================== -->
+  <main id="lock" class="lock">
+    <div class="lock__box">
+      <p class="mono dim">Software update · Mohamed</p>
+      <h1 class="lock__title">Updating to <span class="grad">v20.0</span><span class="caret">_</span></h1>
+      <div class="bar" aria-hidden="true">
+        <div class="bar__fill" id="barFill"></div>
+      </div>
+      <p class="mono lock__pct"><span id="pct">--</span>% · جاري تحميل التحديث</p>
+
+      <div class="count" id="count" aria-live="polite">
+        <div><b id="cd">--</b><span>days</span></div>
+        <div><b id="ch">--</b><span>hrs</span></div>
+        <div><b id="cm">--</b><span>min</span></div>
+        <div><b id="cs">--</b><span>sec</span></div>
+      </div>
+
+      <p class="mono dim">03.01.2027 · 12:00 AM</p>
+      <p class="ar lock__ar" dir="rtl" lang="ar">التحديث لسه بيتحمّل.. ارجع هنا يوم 3 يناير</p>
+    </div>
+  </main>
+
+  <!-- ===================== RELEASED ===================== -->
+  <div id="app" class="app" hidden>
+
+    <header class="nav">
+      <a class="nav__brand mono" href="#top">Mohamed <span class="cy">v20.0</span></a>
+      <a class="btn btn--ghost" href="#report">سيبلي رسالة 💙</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <picture class="hero__photo">
+        <img src="img/hero-960.webp"
+             srcset="img/hero-480.webp 480w, img/hero-960.webp 960w"
+             sizes="(min-width: 900px) 55vw, 100vw"
+             width="960"
+             height="1280"
+             alt="Mohamed Abdelwahab"
+             fetchpriority="high">
+      </picture>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__text">
+        <p class="mono hero__prev reveal"><s>v19.xx</s> <span class="dim">→</span> <span class="cy">v20.0</span></p>
+        <h1 class="hero__title" aria-label="Version 20.0 Released">
+          <span class="t-ver split">Version</span>
+          <span class="t-num split">20.0</span>
+          <span class="t-rel split">RELEASED</span>
+        </h1>
+        <div class="hero__meta reveal">
+          <span class="tag">NEW UPDATE</span>
+          <span class="mono dim">03.01.2027 · 20 years</span>
+        </div>
+      </div>
+
+      <a class="hero__scroll mono" href="#notes" aria-label="Scroll down">scroll ↓</a>
+    </section>
+
+    <!-- Update card -->
+    <section class="section">
+      <div class="upd reveal spot" id="upd">
+        <div class="upd__head">
+          <img src="icon-192.png" width="64" height="64" alt="">
+          <div>
+            <p class="upd__name">Mohamed v20.0</p>
+            <p class="mono dim">365 days · 03.01.2027</p>
+          </div>
+        </div>
+        <div class="bar upd__bar" aria-hidden="true"><div class="bar__fill" id="updFill"></div></div>
+        <p class="mono upd__state" id="updState">Installing...</p>
+        <p class="ar" dir="rtl" lang="ar">تحديث كبير: سنة كاملة فيها حاجات جديدة، وحاجات اتصلحت، وحاجات اتشالت خالص 👇</p>
+      </div>
+    </section>
+
+    <!-- What's new -->
+    <section class="section" id="notes">
+      <p class="mono dim reveal">v20.0 · الجديد في التحديث</p>
+      <h2 class="h2 reveal">What's new</h2>
+
+      <div class="cards">
+        <article class="card reveal spot">
+          <span class="lab lab--add">NEW · <span class="a">جديد</span></span>
+          <p class="card__en"><span class="k add">+</span> أول تجربة تدريس</p>
+          <p class="ar" dir="rtl" lang="ar">بدأت أول تجربة ليا في التدريس، وبقيت مسؤول عن تعليم مجموعة من الطلبة</p>
+        </article>
+
+        <article class="card reveal spot">
+          <span class="lab lab--fix">FIXED · <span class="a">اتصلح</span></span>
+          <p class="card__en"><span class="k fix">~</span> الخوف من الغلط</p>
+          <p class="ar" dir="rtl" lang="ar">بقيت أتقبل إن مش لازم أفهم كل حاجة من أول مرة، وإن عادي أغلط وأتعلم</p>
+        </article>
+
+        <article class="card reveal spot">
+          <span class="lab lab--rem">REMOVED · <span class="a">اتشال</span></span>
+          <p class="card__en"><span class="k rem">−</span> "لازم أكون جاهز 100%"</p>
+          <p class="ar" dir="rtl" lang="ar">فكرة إني لازم أكون جاهز 100% قبل ما أخوض أي تجربة</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Breaking change -->
+    <section class="section breaking">
+      <p class="warn reveal">! أكبر تغيير في التحديث</p>
+      <div class="ver reveal" aria-label="19 to 20">
+        <span class="ver__old">19</span>
+        <span class="ver__arrow">→</span>
+        <span class="ver__new grad" id="verNew">19</span>
+      </div>
+      <p class="ver__code reveal">Goodbye, <s>teenage years</s></p>
+      <p class="ar reveal" dir="rtl" lang="ar">رسمياً خرجت من مرحلة الـ teen.. ومفيش رجوع للنسخة القديمة 🙂</p>
+    </section>
+
+    <!-- Coming next -->
+    <section class="section" id="roadmap">
+      <p class="mono dim reveal">v20.x · الجاي</p>
+      <h2 class="h2 reveal">Coming next</h2>
+
+      <ul class="road">
+        <li class="reveal">
+          <p class="road__t"><span class="box">○</span> Level up · شغل أقوى</p>
+          <p class="ar" dir="rtl" lang="ar">أوصل لمستوى مهني أقوى، وأبدأ أشوف نتيجة فعلية لكل الوقت والمجهود اللي حطيته في البرمجة</p>
+        </li>
+        <li class="reveal">
+          <p class="road__t"><span class="box">○</span> Independence · استقلال</p>
+          <p class="ar" dir="rtl" lang="ar">استقلال مادي أكبر، وأكبّر شغلي ومشاريعي الخاصة</p>
+        </li>
+        <li class="reveal">
+          <p class="road__t"><span class="box">○</span> Self-care · أهتم بنفسي</p>
+          <p class="ar" dir="rtl" lang="ar">أهتم بنفسي أكتر، صحياً ونفسياً وشخصياً، وأكون أكثر التزاماً واستقراراً</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section">
+      <p class="mono dim reveal">من أرشيف v19</p>
+      <h2 class="h2 reveal">Screenshots</h2>
+
+      <div class="shots">
+        <figure class="shot reveal">
+          <img src="img/museum-480.webp"
+               srcset="img/museum-480.webp 480w, img/museum-960.webp 960w"
+               sizes="(min-width: 900px) 30vw, 80vw"
+               width="480"
+               height="640"
+               loading="lazy"
+               decoding="async"
+               alt="">
+          <figcaption class="mono">v19 · museum day</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <img src="img/suit-480.webp"
+               srcset="img/suit-480.webp 480w, img/suit-960.webp 960w"
+               sizes="(min-width: 900px) 30vw, 80vw"
+               width="480"
+               height="640"
+               loading="lazy"
+               decoding="async"
+               alt="">
+          <figcaption class="mono">v19 · formal mode</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <img src="img/gym-480.webp"
+               srcset="img/gym-480.webp 480w, img/gym-960.webp 960w"
+               sizes="(min-width: 900px) 30vw, 80vw"
+               width="480"
+               height="598"
+               loading="lazy"
+               decoding="async"
+               alt="">
+          <figcaption class="mono">v19 · gym (in progress)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Note -->
+    <section class="section">
+      <span class="lab lab--fix reveal">NOTE · <span class="a">ملحوظة</span></span>
+      <ul class="issues mono reveal">
+        <li>released during finals week</li>
+        <li>the real celebration: after <span class="cy">16.01</span></li>
+      </ul>
+      <p class="ar reveal" dir="rtl" lang="ar">النسخة نازلة وسط الامتحانات.. الاحتفال الحقيقي بعد 16/01</p>
+    </section>
+
+    <!-- Messages -->
+    <section class="section" id="report">
+      <div class="report reveal">
+        <p class="mono dim">feedback · رأيك في التحديث</p>
+        <h2 class="h2">Leave a <span class="cy">message.</span></h2>
+        <p class="ar" dir="rtl" lang="ar">سيبلي رسالة هنا، هتوصلني أنا بس، وهقراها كلها 💙</p>
+
+        <form id="form" class="form" novalidate>
+          <label class="field">
+            <span class="dim">اسمك · name</span>
+            <input name="name" type="text" maxlength="60" autocomplete="name" placeholder="اسمك" dir="auto" required>
+          </label>
+          <label class="field">
+            <span class="dim">رسالتك · message</span>
+            <textarea name="message" rows="5" maxlength="1500" dir="auto" placeholder="كل سنة وانت طيب" required></textarea>
+          </label>
+          <div class="form__row">
+            <button class="btn" type="submit" id="send">ابعت 💙</button>
+            <span class="mono dim form__status" id="status" role="status"></span>
+          </div>
+        </form>
+
+        <div class="done" id="done" hidden>
+          <p class="mono"><span class="add">✓</span> message received <span class="cy" id="issueNo" hidden></span></p>
+          <p class="ar" dir="rtl" lang="ar">وصلت! شكراً إنك فاكرني 💙</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot mono dim">
+      <span>Mohamed Abdelwahab · v20.0</span>
+      <span>built during finals week ·
+        <a href="https://instagram.com/m7md.3bdilwahab" target="_blank" rel="noopener">instagram</a> ·
+        <a href="https://github.com/m7md-3bdo" target="_blank" rel="noopener">github</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
