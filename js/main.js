@@ -144,6 +144,7 @@ function release() {
   navOnScroll();
   spotlight();
   setupForm();
+  setupGallery();
 }
 
 function splitLetters() {
@@ -237,6 +238,19 @@ function setupForm() {
   const btn = $("#send");
   const hasForm = CONFIG.formId && CONFIG.nameEntry && CONFIG.messageEntry;
 
+  const wrap = $("#formWrap");
+  const toggle = $("#openForm");
+
+  toggle.addEventListener("click", () => {
+    const open = wrap.hidden;
+    wrap.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+      wrap.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      setTimeout(() => form.name.focus({ preventScroll: true }), 450);
+    }
+  });
+
   if (localStorage.getItem("v20-sent")) showDone(localStorage.getItem("v20-sent"));
 
   form.addEventListener("submit", async (e) => {
@@ -286,6 +300,107 @@ function setupForm() {
     form.hidden = true;
     $("#done").hidden = false;
   }
+}
+
+/* ---------- Photo viewer (tap to open, swipe / arrows) ---------- */
+function setupGallery() {
+  const btns = [...$$(".shot__btn")];
+  const lb = $("#lb");
+  const img = $("#lbImg");
+  const cap = $("#lbCap");
+  const stage = $("#lbStage");
+  let i = 0;
+  let startX = 0;
+  let dx = 0;
+  let dragging = false;
+  let lastFocus = null;
+  let swiped = false;
+
+  function show(n, dir = 0) {
+    i = (n + btns.length) % btns.length;
+    const b = btns[i];
+    const caption = b.closest("figure").querySelector("figcaption").textContent;
+    img.classList.add("is-dragging");
+    img.style.opacity = "0";
+    img.style.transform = `translateX(${dir * 40}px)`;
+    img.onload = () => {
+      requestAnimationFrame(() => {
+        img.classList.remove("is-dragging");
+        img.style.opacity = "1";
+        img.style.transform = "none";
+      });
+    };
+    img.src = b.dataset.full;
+    cap.textContent = `${i + 1} / ${btns.length} · ${caption}`;
+    // preload neighbours
+    [i + 1, i - 1].forEach((k) => {
+      const p = new Image();
+      p.src = btns[(k + btns.length) % btns.length].dataset.full;
+    });
+  }
+
+  function open(n) {
+    lastFocus = document.activeElement;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    show(n);
+    $("#lbClose").focus();
+  }
+
+  function close() {
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    img.removeAttribute("src");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  btns.forEach((b, n) => b.addEventListener("click", () => open(n)));
+  $("#lbClose").addEventListener("click", close);
+  $("#lbNext").addEventListener("click", () => show(i + 1, 1));
+  $("#lbPrev").addEventListener("click", () => show(i - 1, -1));
+
+  lb.addEventListener("click", (e) => {
+    if (swiped) {
+      swiped = false;
+      return;
+    }
+    if (e.target === lb || e.target === stage) close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") show(i + 1, 1);
+    if (e.key === "ArrowLeft") show(i - 1, -1);
+  });
+
+  // swipe
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragging = true;
+    startX = e.clientX;
+    dx = 0;
+    img.classList.add("is-dragging");
+  });
+
+  stage.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    img.style.transform = `translateX(${dx}px)`;
+  });
+
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    img.classList.remove("is-dragging");
+    swiped = Math.abs(dx) > 10;
+    if (dx < -50) show(i + 1, 1);
+    else if (dx > 50) show(i - 1, -1);
+    else img.style.transform = "none";
+  };
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+  stage.addEventListener("pointerleave", end);
 }
 
 /* ---------- Boot ---------- */
